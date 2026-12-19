@@ -20,6 +20,17 @@ This repository serves as an academic and practical archive of my C++ work. All 
 
 ---
 
+## 📂 Projects & Coursework
+
+| Directory | Description | Link |
+| :--- | :--- | :--- |
+| **Introduction to Programming** | BUE introductory C++ labs (Labs 01–10: loops, arrays, functions, pointers, structs, files, recursion) | [Introduction-to-Programming](./Introduction-to-Programming) |
+| **Object-Oriented Programming** | BUE OOP labs (Labs 03–09: classes, static members, operator overloading, inheritance, polymorphism, case study) + study notes & cheat sheets | [Object-Oriented-Programming](./Object-Oriented-Programming) |
+| **ATM Project** | Iterative terminal-based ATM simulation evolving across programming paradigms | [ATM-Project](./ATM-Project) |
+| **Programiz Practice** | Independent C++ problem-solving archive from Programiz | [Programiz-Practice](./Programiz-Practice) |
+
+---
+
 ## 🛠️ Technologies & Tools
 
 | Category | Details |

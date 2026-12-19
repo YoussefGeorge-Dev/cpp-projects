@@ -32,13 +32,13 @@ A destructor runs automatically when an object leaves scope (stack objects) or i
 
 ### 3. Static Data Members & Static Member Functions
 A `static` data member is **shared across all objects** of the class — only one copy exists in memory.
-- Declared inside the class (`static int CarCount;`).
-- **Must be defined once** outside the class in the `.cpp` file (`int Car::CarCount = 0;`).
+- Declared inside the class (`static int carCount;`).
+- **Must be defined once** outside the class in the `.cpp` file (`int Car::carCount = 0;`).
 - A `static` member function (e.g., `Car::getCarCount()`) can be called without an object using `ClassName::func()` and can only access other `static` members (no `this` pointer).
 
 ### 4. Default Copy Constructor Caveat
 Writing `Car car3 = car1;` invokes the compiler-generated **default copy constructor**, which performs a member-wise copy without running your default or parameterized constructors.
-- Because `++CarCount` only lives in your default/parameterized constructors, `CarCount` is **not incremented** for `car3`, yet `~Car()` still decrements it when `car3` is destroyed!
+- Because `++carCount` only lives in your default/parameterized constructors, `carCount` is **not incremented** for `car3`, yet `~Car()` still decrements it when `car3` is destroyed!
 - To track copies accurately, you would define a custom copy constructor `Car(const Car& other)` that also increments the counter.
 
 ### 5. Method Overloading
@@ -53,12 +53,12 @@ void accelerate(int sp); // adds +sp
 
 ## Problems Breakdown
 
-### [Problem 1 — Car](./Problem1)
-- **Class:** `Car` (`yearModel`, `make`, `speed`, `static CarCount`)
-- **Key features:** Default and parameterized constructors; destructor decrements `CarCount`; overloaded `accelerate()` / `accelerate(int)`; `brake()` clamps speed at `0`; demonstrates `Car car3 = car1` copy behavior with `Car::getCarCount()`.
+### [Problem 01 — Car](./Problem01)
+- **Class:** `Car` (`yearModel`, `make`, `speed`, `static carCount`)
+- **Key features:** Default and parameterized constructors; destructor decrements `carCount`; overloaded `accelerate()` / `accelerate(int)`; `brake()` clamps speed at `0`; demonstrates `Car car3 = car1` copy behavior with `Car::getCarCount()`.
 
-### [Problem 2 — Employee](./Problem2)
-- **Class:** `Employee` (`name`, `idNumber`, `department`, `position`, `static EmployeeCount`)
+### [Problem 02 — Employee](./Problem02)
+- **Class:** `Employee` (`name`, `idNumber`, `department`, `position`, `static employeeCount`)
 - **Key features:** Three overloaded constructors (default, partial, full); `displayRow()` prints tab-separated employee data; demonstrates copy construction (`Employee e3 = e1`) followed by mutating `e3` without affecting `e1`.
 
 ---
@@ -66,5 +66,5 @@ void accelerate(int sp); // adds +sp
 ## Common Pitfalls & Gotchas
 
 - **Forgetting to define static variables in `.cpp`** causes an `undefined reference` linker error even though the variable is declared in `.h`.
-- **Repeating `static` in the `.cpp` definition** is a syntax error — write `static` only inside the class header, not in `int Car::CarCount = 0;` or `int Car::getCarCount()`.
+- **Repeating `static` in the `.cpp` definition** is a syntax error — write `static` only inside the class header, not in `int Car::carCount = 0;` or `int Car::getCarCount()`.
 - **Non-negative clamping:** Remember to clamp speed both in `brake()` and in `setSpeed(int)` so invalid negative speeds can never sneak in.

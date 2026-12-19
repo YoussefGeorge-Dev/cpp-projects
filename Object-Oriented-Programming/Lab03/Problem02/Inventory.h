@@ -20,8 +20,8 @@ public:
     // Getters
     int getItemNumber();
     int getQuantity();
-    int getCost();
-    int getTotalCost();
+    double getCost();
+    double getTotalCost();
     // Calculate Total Cost
     void calTotalCost();
     // Extra Requests

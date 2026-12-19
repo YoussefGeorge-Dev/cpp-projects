@@ -3,7 +3,7 @@
 Circle::Circle()
 {
     radius = 0.0;
-    pi = 3.141692654;
+    pi = 3.141592654;
 }
 
 void Circle::setRadius(double r)

@@ -42,12 +42,12 @@ int Inventory::getQuantity()
     return quantity;
 }
 
-int Inventory::getCost()
+double Inventory::getCost()
 {
     return cost;
 }
 
-int Inventory::getTotalCost()
+double Inventory::getTotalCost()
 {
     return totalCost;
 }

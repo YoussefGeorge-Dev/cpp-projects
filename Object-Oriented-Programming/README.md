@@ -37,7 +37,7 @@ Each lab is split into individual problem directories following multi-file class
 | Lab       | Topics                                                                                     | Problem 1                                      | Problem 2                                 | Problem 3                                          | Problem 4                                   | Notes                        |
 | :-------- | :----------------------------------------------------------------------------------------- | :--------------------------------------------- | :---------------------------------------- | :------------------------------------------------- | :------------------------------------------ | :--------------------------- |
 | **Lab03** | Classes & Objects · Constructors · Encapsulation · Validation · Multi-File                 | [Circle](./Lab03/Problem01)                    | [Inventory](./Lab03/Problem02)            | —                                                  | —                                           | [NOTES.md](./Lab03/NOTES.md) |
-| **Lab04** | Overloaded Constructors · Destructors · Static Members · Method Overloading                | [Car](./Lab04/Problem1)                        | [Employee](./Lab04/Problem2)              | —                                                  | —                                           | [NOTES.md](./Lab04/NOTES.md) |
+| **Lab04** | Overloaded Constructors · Destructors · Static Members · Method Overloading                | [Car](./Lab04/Problem01)                       | [Employee](./Lab04/Problem02)             | —                                                  | —                                           | [NOTES.md](./Lab04/NOTES.md) |
 | **Lab05** | UML Implementation · Static Members · Operator Overloading (`==`, `>`)                     | [BankAccount](./Lab05/SectionA/Problem01)      | [VideoGame](./Lab05/SectionA/Problem02)   | [Book](./Lab05/SectionB/Problem01)                 | [Box](./Lab05/SectionB/Problem02)           | [NOTES.md](./Lab05/NOTES.md) |
 | **Lab06** | Inheritance · Constructor/Destructor Order · Aggregation · Composition                     | [ProductionWorker](./Lab06/SectionB/Problem01) | [ElectricCar](./Lab06/SectionB/Problem02) | [Employee & Birthday](./Lab06/SectionC/Problem03A) | [Car & Engine](./Lab06/SectionC/Problem03B) | [NOTES.md](./Lab06/NOTES.md) |
 | **Lab07** | Multiple Inheritance · Scope Resolution (`::`) · Diamond Problem · Virtual Base Classes    | [Bat](./Lab07/Problem01)                       | [ChefWaiter](./Lab07/Problem02)           | [EBook](./Lab07/Problem03)                         | —                                           | [NOTES.md](./Lab07/NOTES.md) |
@@ -51,6 +51,7 @@ Each lab is split into individual problem directories following multi-file class
 * All applications are terminal-based C++ programs.
 * Because each problem separates class declarations (`.h`) from definitions (`.cpp`), compile all `.cpp` files in the problem folder together rather than compiling `main.cpp` alone.
 * `Lab05` and `Lab06` are further grouped by lab sheet sections (`SectionA`, `SectionB`, `SectionC`).
+* Quick references: [UML_CHEATSHEET.md](./UML_CHEATSHEET.md) · [OOP_CHEATSHEET.md](./OOP_CHEATSHEET.md).
 
 ---
 
@@ -65,4 +66,4 @@ Resources and references used throughout the labs:
 
 ---
 
-> *"C makes it easy to shoot yourself in the foot; C++ makes it harder, but when you do it blows your whole leg off."* — Bjarne Stroustrup
+> *"You wanted a banana but what you got was a gorilla holding the banana and the entire jungle."* — Joe Armstrong

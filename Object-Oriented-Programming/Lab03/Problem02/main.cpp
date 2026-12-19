@@ -2,7 +2,6 @@
 
 int main()
 {
-    int NumOfItems;
     Inventory item;
 
     item.getAllValues();
