@@ -56,6 +56,18 @@ Key rules of virtual base classes:
 
 ## Problems Breakdown
 
+```mermaid
+classDiagram
+    Mammal <|-- Bat
+    WingedAnimal <|-- Bat
+    Employee <|-- Chef : virtual public
+    Employee <|-- Waiter : virtual public
+    Chef <|-- ChefWaiter
+    Waiter <|-- ChefWaiter
+    Book <|-- EBook
+    Downloadable <|-- EBook
+```
+
 ### [Problem 01 — Mammal & WingedAnimal → Bat](./Problem01)
 - Multiple inheritance from two unrelated bases (`Mammal`, `WingedAnimal`).
 - `Bat` redefines `fact()`, and `main()` demonstrates calling both `b1.fact()` and the hidden base version via `b1.WingedAnimal::fact()`.

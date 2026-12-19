@@ -85,6 +85,46 @@ delete ptr;                      // triggers destructor and frees heap memory
 
 ## Problems Breakdown
 
+```mermaid
+classDiagram
+    class BankAccount {
+        -int accountNumber
+        -string ownerName
+        -double balance
+        -string bankName$
+        +deposit(amount) void
+        +withdraw(amount) void
+        +setBankName(name)$ void
+        +getBankName()$ string
+    }
+    class VideoGame {
+        -string title
+        -string genre
+        -double price
+        -double rating
+        -int gameCount$
+        +displayDetails() void
+        +getGameCount()$ int
+    }
+    class Book {
+        -string title
+        -string author
+        -double price
+        -int BookCount$
+        +operator==(other) bool
+        +getBookCount()$ int
+    }
+    class Box {
+        -double length
+        -double width
+        -double height
+        -int boxCount$
+        +getVolume() double
+        +operator>(other) bool
+        +getBoxCount()$ int
+    }
+```
+
 ### Section A — UML & Static Members
 - **[Problem 01 — BankAccount](./SectionA/Problem01):** Shared `static bankName` with `setBankName()` / `getBankName()`; validated `deposit()` (`amount > 0`) and `withdraw()` (`0 < amount <= balance`).
 - **[Problem 02 — VideoGame](./SectionA/Problem02):** Tracks live objects using `static gameCount` incremented in constructors and decremented in `~VideoGame()`.

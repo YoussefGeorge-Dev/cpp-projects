@@ -14,12 +14,7 @@
 
 ## Architecture Overview
 
-```text
-AccountList  ◇──>  Account* (abstract)  ◆──>  Transaction[]
-                       ▲
-          ┌────────────┴────────────┐
-    ChequeAccount             SavingsAccount
-```
+![Lab 09 BankAccount System UML](../assets/lab09-bankaccount-uml.svg)
 
 | Class | Role | Key Members |
 |---|---|---|

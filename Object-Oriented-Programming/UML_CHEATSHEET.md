@@ -1,36 +1,12 @@
 # UML Class Diagram Cheat Sheet (C++ OOP)
 
-A quick reference for reading and translating UML class diagrams into C++ across Labs 03–09.
+A visual and syntax reference for reading and translating UML class diagrams into C++ across Labs 03–09.
+
+![UML Class Diagram Visual Reference](./assets/uml-anatomy.svg)
 
 ---
 
-## 1. Anatomy of a UML Class Box
-
-A class box has three compartments: **Name**, **Attributes (member variables)**, and **Operations (member functions)**.
-
-```text
-+----------------------------------------------------+
-|                     ClassName                      |  <- Italic = abstract class
-+----------------------------------------------------+
-| - privateVar : int                                 |
-| # protectedVar : string                            |
-| + publicVar : double                               |
-| - staticCount : int   (underlined = static)        |
-+----------------------------------------------------+
-| + ClassName()                                      |
-| + ClassName(a : int, b : string)                   |
-| + {virtual} ~ClassName()                           |
-| + getPrivateVar() : int                            |
-| + setPrivateVar(v : int) : void                    |
-| + doWork() : void {virtual}                        |
-| + calcArea() : void {abstract}  (or italic = pure) |
-| + getCount() : int    (underlined = static)        |
-+----------------------------------------------------+
-```
-
----
-
-## 2. Visibility & Modifier Symbols
+## 1. Visibility & Modifier Symbols
 
 | UML Notation | C++ Equivalent | Access Rule |
 | :--- | :--- | :--- |
@@ -44,17 +20,7 @@ A class box has three compartments: **Name**, **Attributes (member variables)**,
 
 ---
 
-## 3. Relationships (Arrows & Diamonds)
-
-```mermaid
-classDiagram
-    Animal <|-- Dog : Inheritance (is-a)
-    Shape <|.. Circle : Realization (abstract)
-    Employee o-- Birthday : Aggregation (has-a, external)
-    Car *-- Engine : Composition (has-a, owned)
-    AccountList --> Account : Association
-    Main ..> Book : Dependency (uses)
-```
+## 2. Relationships Reference
 
 | Relationship | UML Arrow | Meaning | Ownership / Lifetime | C++ Implementation | Lab Example |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -71,45 +37,94 @@ classDiagram
 
 ---
 
-## 4. Multiplicity (Cardinality)
+## 3. Course Patterns in Live Mermaid UML
 
-Numbers placed at the ends of an association/aggregation/composition line show how many objects participate:
+> In Mermaid `classDiagram`: `$` underlines `static` members, `*` italicizes `abstract` methods, and `<<abstract>>` marks abstract classes.
 
-| Multiplicity | Meaning | Typical C++ Representation |
-| :--- | :--- | :--- |
-| `1` | Exactly one | Single member (`Engine engine;`) |
-| `0..1` | Zero or one (optional) | Nullable pointer (`Account* ptr = nullptr;`) |
-| `n` (e.g. `3`) | Fixed exact count | Fixed-size array (`Box storage[3];`) |
-| `*` or `0..*` | Zero or many | Dynamic array / pointer array (`Account** accounts;`, `Transaction* transactions;`) |
-| `1..*` | One or many | Non-empty dynamic array / collection |
-
----
-
-## 5. Inheritance Patterns in UML
-
-### Multilevel Chain ([Lab06](./Lab06/SectionB/Problem02))
+### Static Members & Encapsulation ([Lab05 — BankAccount](./Lab05/SectionA/Problem01))
 ```mermaid
 classDiagram
-    Vehicle <|-- Car
-    Car <|-- ElectricCar
+    class BankAccount {
+        -int accountNumber
+        -string ownerName
+        -double balance
+        -string bankName$
+        +BankAccount()
+        +BankAccount(accNum, owner, bal)
+        +~BankAccount()
+        +deposit(amount) void
+        +withdraw(amount) void
+        +displayInfo() void
+        +setBankName(name)$ void
+        +getBankName()$ string
+    }
 ```
-- Constructors run top-down: `Vehicle` → `Car` → `ElectricCar`.
-- Destructors run bottom-up: `~ElectricCar` → `~Car` → `~Vehicle`.
 
-### Diamond Hierarchy with Virtual Base ([Lab07](./Lab07/Problem02))
+### Diamond Inheritance with Virtual Base ([Lab07 — ChefWaiter](./Lab07/Problem02))
 ```mermaid
 classDiagram
+    class Employee {
+        #string name
+        #int id
+        +Employee(n, i)
+        +getName() string
+        +print() void
+    }
+    class Chef {
+        #int dishes
+        #double ratePerDish
+        +calcPay() double
+    }
+    class Waiter {
+        #int hours
+        #double tips
+        +calcPay() double
+    }
+    class ChefWaiter {
+        +calcPay() double
+    }
     Employee <|-- Chef : virtual public
     Employee <|-- Waiter : virtual public
     Chef <|-- ChefWaiter
     Waiter <|-- ChefWaiter
 ```
-- Mark both middle arrows `virtual public` so `ChefWaiter` keeps **one** copy of `Employee`.
-- The most derived class (`ChefWaiter`) calls `Employee(...)` in its initializer list.
+
+### Abstract Base Class & Pure Virtual ([Lab08 — Shape](./Lab08/Problem03))
+```mermaid
+classDiagram
+    class Shape {
+        <<abstract>>
+        -double area
+        +Shape()
+        +~Shape()
+        +setArea(a) void
+        +getArea() double
+        +calcArea()* void
+    }
+    class Circle {
+        -double radius
+        +Circle(r)
+        +calcArea() void
+    }
+    class Triangle {
+        -double base
+        -double height
+        +Triangle(b, h)
+        +calcArea() void
+    }
+    Shape <|-- Circle
+    Shape <|-- Triangle
+```
 
 ---
 
-## 6. UML → C++ Translation Checklist (Exam Recipe)
+## 4. Full Case Study Diagram ([Lab09 — BankAccount](./Lab09))
+
+![Lab 09 BankAccount System UML](./assets/lab09-bankaccount-uml.svg)
+
+---
+
+## 5. UML → C++ Translation Checklist (Exam Recipe)
 
 1. **Header guard & includes:** Start `.h` with `#pragma once`, include base/part headers (`#include "Base.h"`).
 2. **Class header:** Check inheritance arrows first (`class Derived : public Base`, or `virtual public Base` for diamonds).

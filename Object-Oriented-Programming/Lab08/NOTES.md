@@ -61,6 +61,20 @@ public:
 
 ## Problems Breakdown
 
+```mermaid
+classDiagram
+    class Shape {
+        <<abstract>>
+        -double area
+        +calcArea()* void
+    }
+    Client <|-- GoldClient
+    Ship <|-- CruiseShip
+    Ship <|-- CargoShip
+    Shape <|-- Circle
+    Shape <|-- Triangle
+```
+
 ### [Problem 01 — Client → GoldClient](./Problem01)
 - `Client` applies a 10% discount and allows debit-only withdrawals (`amount <= balance`).
 - `GoldClient` overrides `calDiscount()` (20% discount) and `withdraw()` (debit first, else credit up to `limit` tracking `borrowedAmount`).

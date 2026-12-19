@@ -61,6 +61,15 @@ Both represent a **`has-a`** relationship where one class holds an object of ano
 
 ## Problems Breakdown
 
+```mermaid
+classDiagram
+    Employee <|-- ProductionWorker
+    Vehicle <|-- Car
+    Car <|-- ElectricCar
+    EmployeeAgg o-- Birthday : Aggregation
+    CarComp *-- Engine : Composition
+```
+
 ### Section B — Inheritance & Call Order
 - **[Problem 01 — Employee → ProductionWorker](./SectionB/Problem01):** Single inheritance; `ProductionWorker` delegates `name`, `id`, `hireDate` to `Employee(n, i, hd)`; `displayWorkerInfo()` calls inherited `displayInfo()`; shows LIFO destruction (`emp1` destroyed before `pw`).
 - **[Problem 02 — Vehicle → Car → ElectricCar](./SectionB/Problem02):** Multilevel inheritance with `protected` fields (`# brand`, `# doors`); demonstrates inner block `{ }` scope destruction (`ec1`) vs. end-of-`main` LIFO destruction (`ec2` then `c1`).

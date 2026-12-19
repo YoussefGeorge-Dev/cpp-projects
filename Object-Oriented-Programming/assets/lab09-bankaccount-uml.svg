@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="720" viewBox="0 0 1160 720">
+  <defs>
+    <style>
+      .bg { fill: #0d1117; }
+      .box { fill: #161b22; stroke: #444c56; stroke-width: 1.8; }
+      .box-hdr { fill: #22272e; stroke: #444c56; stroke-width: 1.8; }
+      .box-abs-hdr { fill: #2d192b; stroke: #f472b6; stroke-width: 1.8; }
+      .box-abs { fill: #161b22; stroke: #f472b6; stroke-width: 1.8; }
+      .title { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #f0f6fc; }
+      .subtitle { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 12.5px; fill: #8b949e; }
+      .cls { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #f0f6fc; }
+      .cls-abs { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 15px; font-weight: 700; font-style: italic; fill: #f472b6; }
+      .stereo { font-family: "DejaVu Sans Mono", monospace; font-size: 10.5px; fill: #f472b6; }
+      .code { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; fill: #e6edf3; }
+      .priv { fill: #fb7185; font-weight: 700; }
+      .prot { fill: #fbbf24; font-weight: 700; }
+      .pub  { fill: #34d399; font-weight: 700; }
+      .virt { fill: #c084fc; }
+      .abst { fill: #f472b6; font-style: italic; }
+      .mult { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; font-weight: 700; fill: #38bdf8; }
+      .rel { stroke: #cdd9e5; stroke-width: 2; fill: none; }
+      .legend-lbl { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 11.5px; fill: #adbac7; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1160" height="720" rx="14"/>
+
+  <!-- Header -->
+  <text x="32" y="38" class="title">Lab 09 Case Study — BankAccount System UML</text>
+  <text x="32" y="58" class="subtitle">Abstract Base Class · Polymorphism · Composition (◆) · Container Ownership</text>
+
+  <!-- Legend pill strip -->
+  <rect x="692" y="20" width="444" height="36" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="914" y="42" text-anchor="middle" class="legend-lbl"><tspan class="priv">- private</tspan>  ·  <tspan class="prot"># protected</tspan>  ·  <tspan class="pub">+ public</tspan>  ·  <tspan class="virt">{virtual}</tspan>  ·  <tspan class="abst">italic = pure virtual</tspan></text>
+
+  <!-- ================= TRANSACTION (Top Left) ================= -->
+  <rect class="box-hdr" x="24" y="102" width="314" height="34"/>
+  <text x="181" y="124" text-anchor="middle" class="cls">Transaction</text>
+
+  <rect class="box" x="24" y="136" width="314" height="54"/>
+  <text x="36" y="156" class="code"><tspan class="priv">-</tspan> type : string</text>
+  <text x="36" y="176" class="code"><tspan class="priv">-</tspan> amount : double</text>
+
+  <rect class="box" x="24" y="190" width="314" height="106"/>
+  <text x="36" y="210" class="code"><tspan class="pub">+</tspan> Transaction()</text>
+  <text x="36" y="229" class="code"><tspan class="pub">+</tspan> Transaction(ty : string, amt : double)</text>
+  <text x="36" y="248" class="code"><tspan class="pub">+</tspan> getType() : string</text>
+  <text x="36" y="267" class="code"><tspan class="pub">+</tspan> getAmount() : double</text>
+  <text x="36" y="286" class="code"><tspan class="pub">+</tspan> toString() : string</text>
+
+  <!-- ================= ACCOUNT (Abstract Center) ================= -->
+  <rect class="box-abs-hdr" x="404" y="84" width="352" height="44"/>
+  <text x="580" y="101" text-anchor="middle" class="stereo">&lt;&lt;abstract&gt;&gt;</text>
+  <text x="580" y="120" text-anchor="middle" class="cls-abs">Account</text>
+
+  <rect class="box-abs" x="404" y="128" width="352" height="136"/>
+  <text x="416" y="147" class="code"><tspan class="priv">-</tspan> custName : string</text>
+  <text x="416" y="165" class="code"><tspan class="priv">-</tspan> accNum : string</text>
+  <text x="416" y="183" class="code"><tspan class="priv">-</tspan> interestRate : double</text>
+  <text x="416" y="201" class="code"><tspan class="priv">-</tspan> type : string</text>
+  <text x="416" y="221" class="code"><tspan class="prot">#</tspan> balance : double</text>
+  <text x="416" y="239" class="code"><tspan class="prot">#</tspan> transIndex : int</text>
+  <text x="416" y="257" class="code"><tspan class="prot">#</tspan> transactions : Transaction*</text>
+
+  <rect class="box-abs" x="404" y="264" width="352" height="156"/>
+  <text x="416" y="283" class="code"><tspan class="pub">+</tspan> Account(cn, an, ir, ty)</text>
+  <text x="416" y="301" class="code"><tspan class="pub">+</tspan> <tspan class="virt">{virtual} ~Account()</tspan></text>
+  <text x="416" y="319" class="code"><tspan class="pub">+</tspan> getCustName() / getAccNum() : string</text>
+  <text x="416" y="337" class="code"><tspan class="pub">+</tspan> getType() : string  |  getBalance() : double</text>
+  <text x="416" y="355" class="code"><tspan class="pub">+</tspan> getInterestRate() : double</text>
+  <text x="416" y="373" class="code"><tspan class="pub">+</tspan> <tspan class="virt">toString() : string {virtual}</tspan></text>
+  <text x="416" y="392" class="code"><tspan class="pub">+</tspan> <tspan class="abst">transaction(amt : double) : void = 0</tspan></text>
+  <text x="416" y="410" class="code"><tspan class="pub">+</tspan> <tspan class="abst">calcInterest() : void = 0</tspan></text>
+
+  <!-- Composition: Account ◆── Transaction -->
+  <polygon points="404,196 391,188 378,196 391,204" fill="#fb7185" stroke="#fb7185" stroke-width="2"/>
+  <line x1="378" y1="196" x2="338" y2="196" stroke="#fb7185" stroke-width="2"/>
+  <text x="386" y="180" class="mult">1</text>
+  <text x="346" y="180" class="mult">*</text>
+  <text x="346" y="218" class="legend-lbl" fill="#fb7185">owns</text>
+
+  <!-- ================= ACCOUNTLIST (Top Right) ================= -->
+  <rect class="box-hdr" x="822" y="96" width="314" height="34"/>
+  <text x="979" y="118" text-anchor="middle" class="cls">AccountList</text>
+
+  <rect class="box" x="822" y="130" width="314" height="72"/>
+  <text x="834" y="150" class="code"><tspan class="priv">-</tspan> accounts : Account**</text>
+  <text x="834" y="169" class="code"><tspan class="priv">-</tspan> count : int</text>
+  <text x="834" y="188" class="code"><tspan class="priv">-</tspan> capacity : int</text>
+
+  <rect class="box" x="822" y="202" width="314" height="156"/>
+  <text x="834" y="222" class="code"><tspan class="pub">+</tspan> AccountList(num : int)</text>
+  <text x="834" y="241" class="code"><tspan class="pub">+</tspan> ~AccountList()</text>
+  <text x="834" y="260" class="code"><tspan class="pub">+</tspan> addAccount(a : Account*) : bool</text>
+  <text x="834" y="279" class="code"><tspan class="pub">+</tspan> totalBalance() : double</text>
+  <text x="834" y="298" class="code"><tspan class="pub">+</tspan> doInterestCalculations() : void</text>
+  <text x="834" y="317" class="code"><tspan class="pub">+</tspan> toString() : string</text>
+  <text x="834" y="336" class="code"><tspan class="pub">+</tspan> customersWithHighestPoints() : string</text>
+  <text x="834" y="352" class="code"><tspan class="priv">-</tspan> findAccount(an : string) : Account*</text>
+
+  <!-- Association / Ownership: AccountList ──> Account -->
+  <line x1="822" y1="210" x2="758" y2="210" stroke="#38bdf8" stroke-width="2"/>
+  <polyline points="768,203 756,210 768,217" fill="none" stroke="#38bdf8" stroke-width="2"/>
+  <text x="804" y="198" class="mult">1</text>
+  <text x="768" y="198" class="mult">*</text>
+  <text x="764" y="232" class="legend-lbl" fill="#38bdf8">manages</text>
+
+  <!-- ================= CHEQUEACCOUNT (Bottom Left) ================= -->
+  <rect class="box-hdr" x="120" y="492" width="380" height="34"/>
+  <text x="310" y="514" text-anchor="middle" class="cls">ChequeAccount</text>
+
+  <rect class="box" x="120" y="526" width="380" height="36"/>
+  <text x="132" y="549" class="code"><tspan class="priv">-</tspan> overdraft : double</text>
+
+  <rect class="box" x="120" y="562" width="380" height="122"/>
+  <text x="132" y="582" class="code"><tspan class="pub">+</tspan> ChequeAccount(cn, an, ir, od)</text>
+  <text x="132" y="602" class="code"><tspan class="pub">+</tspan> getOverdraft() : double</text>
+  <text x="132" y="622" class="code"><tspan class="pub">+</tspan> <tspan class="virt">transaction(amt : double) : void</tspan></text>
+  <text x="132" y="642" class="code"><tspan class="pub">+</tspan> <tspan class="virt">calcInterest() : void</tspan></text>
+  <text x="132" y="662" class="code"><tspan class="pub">+</tspan> <tspan class="virt">toString() : string</tspan></text>
+
+  <!-- ================= SAVINGSACCOUNT (Bottom Right) ================= -->
+  <rect class="box-hdr" x="660" y="492" width="380" height="34"/>
+  <text x="850" y="514" text-anchor="middle" class="cls">SavingsAccount</text>
+
+  <rect class="box" x="660" y="526" width="380" height="54"/>
+  <text x="672" y="546" class="code"><tspan class="pub">+</tspan> minIntEarnedForPoints : double</text>
+  <text x="672" y="566" class="code"><tspan class="priv">-</tspan> points : int</text>
+
+  <rect class="box" x="660" y="580" width="380" height="104"/>
+  <text x="672" y="600" class="code"><tspan class="pub">+</tspan> SavingsAccount(cn, an, ir)</text>
+  <text x="672" y="620" class="code"><tspan class="pub">+</tspan> getPoints() : int</text>
+  <text x="672" y="640" class="code"><tspan class="pub">+</tspan> <tspan class="virt">transaction(amt : double) : void</tspan></text>
+  <text x="672" y="660" class="code"><tspan class="pub">+</tspan> <tspan class="virt">calcInterest() : void</tspan></text>
+  <text x="672" y="676" class="code"><tspan class="pub">+</tspan> <tspan class="virt">toString() : string</tspan></text>
+
+  <!-- Inheritance arrows: ChequeAccount & SavingsAccount ──▷ Account -->
+  <path class="rel" d="M 310 492 L 310 456 L 580 456 L 580 438"/>
+  <path class="rel" d="M 850 492 L 850 456 L 580 456"/>
+  <polygon points="580,420 571,438 589,438" fill="#0d1117" stroke="#cdd9e5" stroke-width="2"/>
+  <text x="596" y="446" class="legend-lbl">extends</text>
+</svg>
