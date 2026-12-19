@@ -12,42 +12,125 @@
 
 ## Core Concepts
 
-### 1. Constructor Overloading
-A class can have multiple constructors as long as their parameter lists differ (number or types of parameters):
+### 1. Constructor Overloading & Destructors
 
+**General Syntax:**
 ```cpp
-Employee();                                                              // default
-Employee(string name, int idNumber);                                     // partial
-Employee(string name, int idNumber, string department, string position); // full
+class ClassName
+{
+public:
+    ClassName();                         // Default constructor
+    ClassName(Type1 a);                  // Partial constructor
+    ClassName(Type1 a, Type2 b);         // Full constructor
+    ~ClassName();                        // Destructor (only one allowed)
+};
 ```
 
-> Once you define **any** parameterized constructor, the compiler no longer generates an automatic default constructor — you must declare `ClassName();` yourself if you need it.
+**Example ([Employee.h](./Problem02/Employee.h) / [Employee.cpp](./Problem02/Employee.cpp)):**
+```cpp
+Employee::Employee()
+{
+    name = "";
+    idNumber = 0;
+    department = "";
+    position = "";
+    ++employeeCount;
+}
 
-### 2. Destructors (`~ClassName()`)
-A destructor runs automatically when an object leaves scope (stack objects) or is freed with `delete` (heap objects).
-- Same name as the class prefixed with `~`.
-- Takes **no parameters** and has **no return type**.
-- Cannot be overloaded (only one destructor per class).
-- Local stack objects are destroyed in **reverse order of creation** (LIFO).
+Employee::Employee(string n, int id)
+{
+    name = n;
+    idNumber = id;
+    department = "";
+    position = "";
+    ++employeeCount;
+}
 
-### 3. Static Data Members & Static Member Functions
-A `static` data member is **shared across all objects** of the class — only one copy exists in memory.
-- Declared inside the class (`static int carCount;`).
-- **Must be defined once** outside the class in the `.cpp` file (`int Car::carCount = 0;`).
-- A `static` member function (e.g., `Car::getCarCount()`) can be called without an object using `ClassName::func()` and can only access other `static` members (no `this` pointer).
+Employee::~Employee()
+{
+    cout << "Employee object destroyed" << endl;
+    --employeeCount;
+}
+```
+
+> Defining **any** parameterized constructor disables the compiler's automatic default constructor — declare `ClassName();` yourself if needed. Local stack objects are destroyed in **LIFO** (reverse creation) order.
+
+### 2. Static Data Members & Static Functions
+
+**General Syntax:**
+```cpp
+// In ClassName.h
+class ClassName
+{
+private:
+    static Type sharedVar;
+
+public:
+    static Type getSharedVar();
+};
+
+// In ClassName.cpp (NO 'static' keyword here)
+Type ClassName::sharedVar = initialValue;
+
+Type ClassName::getSharedVar()
+{
+    return sharedVar;
+}
+
+// Usage without an object
+cout << ClassName::getSharedVar() << endl;
+```
+
+**Example ([Car.h](./Problem01/Car.h) / [Car.cpp](./Problem01/Car.cpp)):**
+```cpp
+// Car.cpp
+int Car::carCount = 0;
+
+int Car::getCarCount()
+{
+    return carCount;
+}
+
+// main.cpp
+cout << "Live Car objects at start: " << Car::getCarCount() << endl;
+```
+
+### 3. Method Overloading
+
+**General Syntax:**
+```cpp
+class ClassName
+{
+public:
+    ReturnType methodName();
+    ReturnType methodName(Type arg);   // Same name, different parameter list
+};
+```
+
+**Example ([Car.cpp](./Problem01/Car.cpp)):**
+```cpp
+void Car::accelerate()
+{
+    speed += 5;
+}
+
+void Car::accelerate(int s)
+{
+    speed += s;
+}
+```
 
 ### 4. Default Copy Constructor Caveat
-Writing `Car car3 = car1;` invokes the compiler-generated **default copy constructor**, which performs a member-wise copy without running your default or parameterized constructors.
-- Because `++carCount` only lives in your default/parameterized constructors, `carCount` is **not incremented** for `car3`, yet `~Car()` still decrements it when `car3` is destroyed!
-- To track copies accurately, you would define a custom copy constructor `Car(const Car& other)` that also increments the counter.
 
-### 5. Method Overloading
-Two methods in the same class can share a name if their parameter lists differ:
-
+**General Syntax & Example:**
 ```cpp
-void accelerate();       // adds +5
-void accelerate(int sp); // adds +sp
+// Syntax: ClassName copyObj = existingObj;
+Car car3 = car1;
 ```
+
+Writing `Car car3 = car1;` invokes the compiler-generated **default copy constructor**, which copies member values without running your default or parameterized constructors:
+- `++carCount` does **not** run for `car3`, yet `~Car()` still runs `--carCount` when `car3` is destroyed!
+- To track copies accurately, define a custom copy constructor `Car(const Car& other)` that also increments `carCount`.
 
 ---
 

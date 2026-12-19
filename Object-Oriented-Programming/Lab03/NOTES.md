@@ -13,9 +13,46 @@
 
 ## Core Concepts
 
-### 1. Classes & Encapsulation
-A **class** bundles data (member variables) and behavior (member functions) into a single type. Marking data members `private` hides internal state from outside code and forces all reads and writes through `public` methods:
+### 1. Classes, Encapsulation & Multi-File Split
 
+**General Syntax:**
+```cpp
+// ClassName.h
+#pragma once
+#include <iostream>
+using namespace std;
+
+class ClassName
+{
+private:
+    Type field;
+
+public:
+    ClassName();
+    void setField(Type val);
+    Type getField();
+};
+
+// ClassName.cpp
+#include "ClassName.h"
+
+ClassName::ClassName()
+{
+    field = defaultValue;
+}
+
+void ClassName::setField(Type val)
+{
+    field = val;
+}
+
+Type ClassName::getField()
+{
+    return field;
+}
+```
+
+**Example ([Circle.h](./Problem01/Circle.h) / [Circle.cpp](./Problem01/Circle.cpp)):**
 ```cpp
 class Circle
 {
@@ -27,26 +64,49 @@ public:
     Circle();
     void setRadius(double r);
     double getRadius();
+    double getArea();
 };
-```
 
-### 2. Multi-File Separation (`.h`, `.cpp`, `main.cpp`)
-Each class is split across three files:
-- **`ClassName.h`** — Class declaration (blueprint). Starts with `#pragma once` to prevent duplicate inclusion.
-- **`ClassName.cpp`** — Member function definitions using the scope resolution operator (`ClassName::methodName`).
-- **`main.cpp`** — Driver program that instantiates objects and tests their behavior.
+Circle::Circle()
+{
+    radius = 0.0;
+    pi = 3.141592654;
+}
+
+double Circle::getArea()
+{
+    return pi * radius * radius;
+}
+```
 
 Compile all `.cpp` files together:
 ```bash
 g++ *.cpp -o output && ./output
 ```
 
-### 3. Default Constructor
-A constructor has the exact same name as the class and **no return type**. A default constructor takes no parameters and initializes member variables to safe defaults (such as `0` or `0.0`) so objects never start with garbage values.
+### 2. Setters with Input Validation
 
-### 4. Setters with Validation
-Returning `bool` from a setter lets the caller know whether an input value was accepted or rejected:
+**General Syntax:**
+```cpp
+// In ClassName.cpp
+bool ClassName::setField(Type val)
+{
+    if (/* invalid condition */)
+        return false;
+    field = val;
+    return true;
+}
 
+// Caller validation loop
+cin >> input;
+while (!obj.setField(input))
+{
+    cout << "Invalid input. Try again: ";
+    cin >> input;
+}
+```
+
+**Example ([Inventory.cpp](./Problem02/Inventory.cpp)):**
 ```cpp
 bool Inventory::setQuantity(int q)
 {
@@ -55,9 +115,15 @@ bool Inventory::setQuantity(int q)
     quantity = q;
     return true;
 }
-```
 
-The caller can then loop until valid input is entered (`while (!setQuantity(q))`).
+// Inside Inventory::getAllValues()
+cin >> q;
+while (!setQuantity(q))
+{
+    cout << "Quantity cannot be negative. Enter again: ";
+    cin >> q;
+}
+```
 
 ---
 
@@ -65,7 +131,7 @@ The caller can then loop until valid input is entered (`while (!setQuantity(q))`
 
 ### [Problem 01 — Circle](./Problem01)
 - **Class:** `Circle` (`radius`, `pi`)
-- **Key features:** Default constructor initializes `radius = 0.0` and `pi`; computed getters `getArea()`, `getDiameter()`, `getCircumference()`; `display()` prints formatted summary.
+- **Key features:** Default constructor initializes `radius = 0.0` and `pi = 3.141592654`; computed getters `getArea()`, `getDiameter()`, `getCircumference()`; `display()` prints formatted summary.
 
 ### [Problem 02 — Inventory](./Problem02)
 - **Class:** `Inventory` (`itemNumber`, `quantity`, `cost`, `totalCost`)

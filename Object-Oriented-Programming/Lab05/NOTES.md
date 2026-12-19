@@ -14,7 +14,6 @@
 ## Core Concepts
 
 ### 1. Reading UML Class Diagrams
-Each UML class box has three compartments: **Class Name**, **Attributes**, and **Operations**.
 
 | UML Symbol / Notation | C++ Meaning |
 |---|---|
@@ -25,10 +24,23 @@ Each UML class box has three compartments: **Class Name**, **Attributes**, and *
 | `name : type` | `type name` (return type comes after `:` for methods) |
 
 ### 2. Operator Overloading
-Operator overloading lets standard operators (`==`, `>`, `+`, etc.) work on user-defined classes:
 
+**General Syntax:**
 ```cpp
-// Member function syntax: lhs.operator==(rhs)
+// In ClassName.h
+ReturnType operator<op>(ClassName& other);
+
+// In ClassName.cpp
+ReturnType ClassName::operator<op>(ClassName& other)
+{
+    return /* comparison or operation with other */;
+}
+
+// Usage: obj1 <op> obj2  -->  calls obj1.operator<op>(obj2)
+```
+
+**Example ([Book.cpp](./SectionB/Problem01/Book.cpp) & [Box.cpp](./SectionB/Problem02/Box.cpp)):**
+```cpp
 bool Book::operator==(Book& other)
 {
     return (title == other.title) && (author == other.author);
@@ -40,12 +52,20 @@ bool Box::operator>(Box& other)
 }
 ```
 
-- When you write `b1 == b2`, C++ calls `b1.operator==(b2)`.
-- You cannot invent new operators or change precedence/arity of existing ones.
-
 ### 3. Passing & Returning Objects by Value
-External (non-member) functions can accept and return objects just like primitive types:
 
+**General Syntax:**
+```cpp
+ClassName funcName(ClassName obj1, ClassName obj2)
+{
+    if (/* condition */)
+        return obj1;
+    else
+        return obj2;
+}
+```
+
+**Example ([Lab05/SectionB/Problem01/main.cpp](./SectionB/Problem01/main.cpp)):**
 ```cpp
 Book getCheaperBook(Book b1, Book b2)
 {
@@ -56,11 +76,23 @@ Book getCheaperBook(Book b1, Book b2)
 }
 ```
 
-> Passing by value copies the arguments into local parameter objects, which are destroyed when the function returns — that is why destructor messages print right after `getCheaperBook()` or `compareBoxes()` runs!
+> Passing by value copies arguments into local parameters, which are destroyed when the function returns — that is why destructor messages print right after `getCheaperBook()` or `compareBoxes()`.
 
 ### 4. Arrays of Objects
-You can declare an array of objects and initialize each element with a parameterized constructor:
 
+**General Syntax:**
+```cpp
+// Initialized array using parameterized constructor
+ClassName arr[N] = {
+    ClassName(args1),
+    ClassName(args2)
+};
+
+// Uninitialized array (requires default constructor ClassName())
+ClassName arr[N];
+```
+
+**Example ([Lab05/SectionB/Problem01/main.cpp](./SectionB/Problem01/main.cpp)):**
 ```cpp
 Book library[3] = {
     Book("1984", "George Orwell", 200.0),
@@ -69,16 +101,23 @@ Book library[3] = {
 };
 ```
 
-If you declare an uninitialized array (`Book library[3];`), the class **must** have a default constructor.
-
 ### 5. Pointers to Objects (`new`, `delete`, `->`)
-Dynamic objects live on the heap and stay alive until you explicitly call `delete`:
 
+**General Syntax:**
+```cpp
+ClassName* ptr = new ClassName(args);
+ptr->method();      // access member via pointer
+*ptr;               // dereference to get the object itself
+delete ptr;         // invoke destructor and free heap memory
+```
+
+**Example ([Lab05/SectionB/Problem01/main.cpp](./SectionB/Problem01/main.cpp)):**
 ```cpp
 Book* ptr = new Book("1984", "George Orwell", 200.0);
-cout << ptr->getTitle() << endl; // arrow operator accesses members via pointer
-if (*ptr == library[0]) { ... }  // dereference with *ptr to compare objects
-delete ptr;                      // triggers destructor and frees heap memory
+cout << ptr->getTitle() << endl;
+if (*ptr == library[0])
+    cout << "Already exists in library" << endl;
+delete ptr;
 ```
 
 ---

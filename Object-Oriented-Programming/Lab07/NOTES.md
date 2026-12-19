@@ -12,45 +12,118 @@
 ## Core Concepts
 
 ### 1. Multiple Inheritance & Constructor Order
-A class can inherit from more than one base class separated by commas, each with its own access specifier:
 
+**General Syntax:**
 ```cpp
-class Bat : public Mammal, public WingedAnimal
-{ ... };
+class Derived : public Base1, public Base2
+{
+public:
+    Derived(Type1 a, Type2 b) : Base1(a), Base2(b)
+    {
+    }
+};
 ```
 
-- **Constructor order** follows the **class declaration's base list** (left to right), **NOT** the constructor's initializer list!
-  - In `class EBook : public Book, public Downloadable`, writing `: Downloadable(mb), Book(t, a)` still runs `Book` **first**, then `Downloadable`, then `EBook`.
+**Example ([EBook.h](./Problem03/EBook.h) / [EBook.cpp](./Problem03/EBook.cpp)):**
+```cpp
+class EBook : public Book, public Downloadable
+{
+private:
+    string format;
+public:
+    EBook(string t, string a, double mb, string f);
+};
+
+// Even if written Downloadable first, Book STILL constructs first!
+EBook::EBook(string t, string a, double mb, string f)
+    : Downloadable(mb), Book(t, a)
+{
+    format = f;
+}
+```
+
+- **Constructor order** always follows the **class declaration's base list** (`Book` then `Downloadable`), **not** the initializer list.
 - **Destructor order** is the exact reverse: `~EBook` → `~Downloadable` → `~Book`.
 
-### 2. Name Ambiguity & How to Fix It
-If two base classes define a member with the same name (e.g., `Printer::status()` and `Scanner::status()`, or `Book::info()` and `Downloadable::info()`), calling `obj.status()` is a **compiler error (ambiguous)**.
+### 2. Name Ambiguity & Resolution (`::` or Redefinition)
 
-Two ways to fix it:
-1. **Scope resolution operator (`::`):** Explicitly specify which base to use (`a.Scanner::status();`, `e.Book::info();`).
-2. **Redefine the method in the derived class:** Provide a new version in the derived class (which can delegate to both bases using `Base1::method()` and `Base2::method()`).
+**General Syntax:**
+```cpp
+// Fix 1: Qualify call with scope resolution operator ::
+obj.Base1::method();
+obj.Base2::method();
+
+// Fix 2: Redefine in Derived and delegate
+void Derived::method()
+{
+    Base1::method();
+    Base2::method();
+}
+```
+
+**Example ([Bat.cpp](./Problem01/Bat.cpp) & [EBook.cpp](./Problem03/EBook.cpp)):**
+```cpp
+// Calling hidden base version from main()
+b1.fact();                 // Bat::fact()
+b1.WingedAnimal::fact();   // WingedAnimal::fact()
+
+// Redefining ambiguous info() in EBook
+void EBook::info()
+{
+    Book::info();
+    Downloadable::info();
+    cout << "Format: " << format << endl;
+}
+```
 
 ### 3. The Diamond Problem & Virtual Base Classes
-When two middle classes inherit from the same base class (`Employee` → `Chef`, `Waiter` → `ChefWaiter`), a `ChefWaiter` object normally contains **two separate copies of `Employee`**, making `cw.getName()` ambiguous.
 
-**Fix:** Inherit using **`virtual public`**:
+**General Syntax:**
+```cpp
+class Top { ... };
+class Middle1 : virtual public Top { ... };
+class Middle2 : virtual public Top { ... };
 
+class Bottom : public Middle1, public Middle2
+{
+public:
+    // Most derived class constructs the single shared Top directly
+    Bottom(Type t, Type m1, Type m2)
+        : Top(t), Middle1(t, m1), Middle2(t, m2)
+    {
+    }
+};
+```
+
+**Example ([ChefWaiter.h](./Problem02/ChefWaiter.h) / [ChefWaiter.cpp](./Problem02/ChefWaiter.cpp)):**
 ```cpp
 class Chef : virtual public Employee { ... };
 class Waiter : virtual public Employee { ... };
+
 class ChefWaiter : public Chef, public Waiter
 {
 public:
-    ChefWaiter(string n, int i, int d, double r, int h, double t)
-        : Employee(n, i), Chef(n, i, d, r), Waiter(n, i, h, t) {}
+    ChefWaiter(string n, int i, int d, double r, int h, double t);
+    double calcPay();
 };
+
+ChefWaiter::ChefWaiter(string n, int i, int d, double r, int h, double t)
+    : Employee(n, i), Chef(n, i, d, r), Waiter(n, i, h, t)
+{
+    cout << "ChefWaiter" << endl;
+}
+
+double ChefWaiter::calcPay()
+{
+    return Chef::calcPay() + Waiter::calcPay();
+}
 ```
 
 Key rules of virtual base classes:
 - Only **one shared copy** of `Employee` exists inside `ChefWaiter`.
-- The **most derived class** (`ChefWaiter`) is responsible for calling the virtual base constructor (`Employee(n, i)`). The calls to `Employee(...)` inside `Chef` and `Waiter` are **ignored** when constructing a `ChefWaiter`.
-- If the most derived class does **not** explicitly call `Employee(...)`, the virtual base's **default constructor** is called instead!
-- `virtual` inheritance only eliminates duplicate copies of the shared base — if both `Chef` and `Waiter` define their own `calcPay()`, calling `cw.calcPay()` is still ambiguous unless `ChefWaiter` redefines `calcPay()`.
+- The **most derived class** (`ChefWaiter`) calls `Employee(n, i)` directly; the `Employee(...)` calls inside `Chef` and `Waiter` are **ignored**.
+- If `ChefWaiter` omits `Employee(...)`, the virtual base's **default constructor** runs instead.
+- `virtual` inheritance only removes duplicate copies of `Employee` — sibling collisions (like `Chef::calcPay()` vs `Waiter::calcPay()`) still require redefinition or `::`.
 
 ---
 

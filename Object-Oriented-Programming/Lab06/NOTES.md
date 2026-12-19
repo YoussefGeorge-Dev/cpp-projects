@@ -13,11 +13,8 @@
 ## Core Concepts
 
 ### 1. Access Specifiers (Member vs. Class Inheritance)
-- **Member access specification** (`private`, `protected`, `public` inside a class) controls who can access each member:
-  - `private`: accessible only inside the same class (inaccessible even to derived classes).
-  - `protected`: accessible inside the same class **and** its derived classes, but not outside code (`main`).
-  - `public`: accessible everywhere.
-- **Class access specification** (`class Derived : public/protected/private Base`) caps the visibility of inherited members in `Derived`:
+- **Member access** (`private`, `protected`, `public` inside a class) controls visibility inside the class, derived classes, and `main`.
+- **Class inheritance access** (`class Derived : public/protected/private Base`) caps visibility of inherited members:
 
 | Base Member | `public` Inheritance | `protected` Inheritance | `private` Inheritance |
 |---|---|---|---|
@@ -25,11 +22,40 @@
 | `protected` | `protected` | `protected` | `private` |
 | `private` | Inaccessible | Inaccessible | Inaccessible |
 
-### 2. Inheritance & Passing Parameters to Base Constructors
-Inheritance models an **`is-a`** relationship (e.g., `ProductionWorker` is an `Employee`; `ElectricCar` is a `Car`, which is a `Vehicle`).
-Use a member initializer list to invoke a base class's parameterized constructor:
+### 2. Inheritance & Delegating to Base Constructors
 
+**General Syntax:**
 ```cpp
+// Derived.h
+class Derived : public Base
+{
+private:
+    Type derivedField;
+
+public:
+    Derived(Type baseArg, Type derivedArg);
+    ~Derived();
+};
+
+// Derived.cpp
+Derived::Derived(Type baseArg, Type derivedArg) : Base(baseArg)
+{
+    derivedField = derivedArg;
+}
+```
+
+**Example ([ProductionWorker.h](./SectionB/Problem01/ProductionWorker.h) / [ProductionWorker.cpp](./SectionB/Problem01/ProductionWorker.cpp)):**
+```cpp
+class ProductionWorker : public Employee
+{
+private:
+    int shift;
+    double hourlyPayRate;
+
+public:
+    ProductionWorker(string n, int i, string hd, int s, double rate);
+};
+
 ProductionWorker::ProductionWorker(string n, int i, string hd, int s, double rate)
     : Employee(n, i, hd)
 {
@@ -39,23 +65,60 @@ ProductionWorker::ProductionWorker(string n, int i, string hd, int s, double rat
 ```
 
 ### 3. Constructor & Destructor Call Order
-- **Constructors** run **top-down** (base class first, then derived class):
-  `Vehicle` → `Car` → `ElectricCar`.
-- **Destructors** run **bottom-up** (exact reverse order):
-  `~ElectricCar` → `~Car` → `~Vehicle`.
-- **Stack lifetime (LIFO):** Among sibling local objects (`c1` created before `ec2`), the last constructed object (`ec2`) is destroyed first. Objects inside an inner `{ }` block are destroyed immediately when that block exits.
+- **Constructors** run **top-down** (base first, then derived): `Vehicle` → `Car` → `ElectricCar`.
+- **Destructors** run **bottom-up** (reverse order): `~ElectricCar` → `~Car` → `~Vehicle`.
+- **Stack lifetime (LIFO):** Among sibling local objects (`c1` created before `ec2`), the last constructed (`ec2`) is destroyed first. Objects inside `{ }` die immediately when that block exits.
 
 ### 4. Aggregation vs. Composition (`has-a`)
-Both represent a **`has-a`** relationship where one class holds an object of another class:
 
 | Feature | Aggregation | Composition |
 |---|---|---|
 | UML Symbol | Hollow diamond (`◇`) | Filled diamond (`◆`) |
-| Ownership | Contained object created **outside** and passed in | Container **creates and owns** the contained object |
-| Lifetime | Contained object can outlive the container | Contained object is destroyed with the container |
-| Lab Example | `Employee` has a `Birthday` passed into constructor | `Car` constructs its own `Engine` via `: engine(hp, t)` |
+| Ownership | Created **outside** and passed in | Container **creates and owns** part |
+| Lifetime | Part can outlive container | Part dies with container |
 
-> In composition, the member object's constructor (`Engine`) runs **before** the container's constructor body (`Car`) because all members must exist before the container body executes.
+**General Syntax:**
+```cpp
+// Aggregation: external object passed into constructor
+class Container
+{
+private:
+    Part partObj;
+public:
+    Container(Part p)
+    {
+        partObj = p;
+    }
+};
+
+// Composition: container builds member via initializer list
+class Container
+{
+private:
+    Part partObj;
+public:
+    Container(Type arg) : partObj(arg)
+    {
+    }
+};
+```
+
+**Example ([Employee.cpp](./SectionC/Problem03A/Employee.cpp) & [Car.cpp](./SectionC/Problem03B/Car.cpp)):**
+```cpp
+// Aggregation: Birthday created outside in main()
+Birthday bd(25, 5, 2002);
+Employee emp1("Hesham", 1256, bd);
+
+// Composition: Car builds its own Engine
+Car::Car(string mo, string ma, int hp, string t) : engine(hp, t)
+{
+    model = mo;
+    make = ma;
+    cout << "Car constructor called" << endl;
+}
+```
+
+> In composition, `Engine`'s constructor runs **before** `Car`'s constructor body.
 
 ---
 

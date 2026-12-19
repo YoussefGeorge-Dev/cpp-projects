@@ -11,11 +11,32 @@
 
 ## Core Concepts
 
-### 1. Static Binding vs. Dynamic Binding (`virtual`)
-When calling a method through a base class pointer (`Client* p = &gc;` or `Ship* ships[4]`):
-- **Without `virtual` (static / early binding):** The compiler looks only at the **pointer type** (`Client*`) and always calls `Client::withdraw()`, ignoring `GoldClient`.
-- **With `virtual` (dynamic / late binding):** C++ inspects the **actual runtime object** at `p` (via the vtable) and calls `GoldClient::withdraw()`.
+### 1. Virtual Functions & Runtime Polymorphism
 
+**General Syntax:**
+```cpp
+// Base.h
+class Base
+{
+public:
+    virtual ReturnType action(Type arg);
+    virtual ~Base();
+};
+
+// Derived.h
+class Derived : public Base
+{
+public:
+    ReturnType action(Type arg);   // overrides Base::action
+    ~Derived();
+};
+
+// Polymorphic call in main()
+Base* ptr = &derivedObj;
+ptr->action(val);   // resolves to Derived::action at runtime
+```
+
+**Example ([Client.h](./Problem01/Client.h) & [Lab08/Problem01/main.cpp](./Problem01/main.cpp)):**
 ```cpp
 class Client
 {
@@ -24,23 +45,68 @@ public:
     virtual void withdraw(double amount);
     virtual ~Client();
 };
+
+// In main()
+GoldClient gc("Moaz", 8965, 980.75, 11500, 5000);
+Client* p = &gc;
+cout << p->calDiscount() << endl;   // calls GoldClient::calDiscount() (20% off)
+p->withdraw(600);                   // calls GoldClient::withdraw()
 ```
 
-> Once a function is marked `virtual` in the base class, it remains `virtual` in all derived classes automatically.
+- **Without `virtual`:** Static binding calls `Base`'s method based on pointer type alone.
+- **With `virtual`:** Dynamic binding calls the actual runtime object's override.
 
-### 2. Virtual Destructors
-Whenever a class is intended to be used polymorphically (deleting a derived object through a `Base*` pointer, like `delete ships[i];`), **the base class destructor MUST be `virtual`**:
+### 2. Virtual Destructors & Polymorphic Arrays
 
+**General Syntax:**
 ```cpp
-virtual ~Ship();
+Base* arr[N] = {
+    new Derived1(args1),
+    new Derived2(args2)
+};
+
+for (int i = 0; i < N; i++)
+{
+    arr[i]->print();
+    delete arr[i];   // requires virtual ~Base() so ~Derived runs first!
+}
 ```
 
-- **With `virtual ~Ship()`:** `delete ships[i]` invokes `~CruiseShip()` first, then `~Ship()` — full cleanup, no leaks.
-- **Without `virtual ~Ship()`:** Undefined behavior — only `~Ship()` runs, skipping the derived destructor!
+**Example ([Lab08/Problem02/main.cpp](./Problem02/main.cpp)):**
+```cpp
+Ship* ships[4] = {
+    new Ship("USS Voyager", "1995"),
+    new CruiseShip("Ocean King", "2018", 30000),
+    new CargoShip("Pringles", "2020", 60),
+    new CargoShip("Ever Given", "2005", 1000000)
+};
+
+for (int i = 0; i < 4; i++)
+{
+    ships[i]->print();
+    delete ships[i];
+}
+```
 
 ### 3. Abstract Base Classes & Pure Virtual Functions (`= 0`)
-A **pure virtual function** has no implementation in the base class and forces every concrete derived class to implement it:
 
+**General Syntax:**
+```cpp
+class AbstractBase
+{
+public:
+    virtual ~AbstractBase();
+    virtual ReturnType mustOverride() = 0;   // pure virtual
+};
+
+class Concrete : public AbstractBase
+{
+public:
+    ReturnType mustOverride();               // MUST implement
+};
+```
+
+**Example ([Shape.h](./Problem03/Shape.h) & [Circle.cpp](./Problem03/Circle.cpp)):**
 ```cpp
 class Shape
 {
@@ -48,14 +114,21 @@ private:
     double area;
 
 public:
+    Shape();
     virtual ~Shape();
-    virtual void calcArea() = 0; // pure virtual
+    void setArea(double a);
+    double getArea();
+    virtual void calcArea() = 0;
 };
+
+void Circle::calcArea()
+{
+    setArea(3.14159 * radius * radius);
+}
 ```
 
-- Any class with at least one pure virtual function is an **abstract class**.
-- You **cannot instantiate** an abstract class directly (`Shape s;` is a compile error), **but** you can create pointers/references to it (`Shape* ptr = new Circle(5.0);`).
-- A derived class that forgets to override a pure virtual function also becomes abstract.
+- You **cannot instantiate** `Shape s;`, **but** you can use `Shape* ptr = new Circle(5.0);`.
+- Any derived class that omits a pure virtual override stays abstract.
 
 ---
 
